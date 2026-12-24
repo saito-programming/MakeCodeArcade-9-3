@@ -1,14 +1,17 @@
 controller.right.onEvent(ControllerButtonEvent.Released, function () {
     sideScroller.startBrake(プレイヤー, 100)
 })
+controller.A.onEvent(ControllerButtonEvent.Released, function () {
+    sideScroller.dampJump(プレイヤー, 0.5)
+})
 controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     sideScroller.accelerate(プレイヤー, 1, 60)
 })
-controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
-    sideScroller.accelerate(プレイヤー, -1, 60)
-})
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     sideScroller.jump(プレイヤー, 210)
+})
+controller.left.onEvent(ControllerButtonEvent.Released, function () {
+    sideScroller.startBrake(プレイヤー, 100)
 })
 function プレイヤースプライトの減速の調整 () {
     sideScroller.stepBrake(プレイヤー)
@@ -39,6 +42,9 @@ function プレイヤー初期化 () {
         tiles.placeOnTile(プレイヤー, スプライトの配置位置)
     }
 }
+controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
+    sideScroller.accelerate(プレイヤー, -1, 60)
+})
 function 敵スプライトのスポーン (タイル座標: tiles.Location) {
     tiles.setTileAt(タイル座標, assets.tile`transparency16`)
     敵 = sprites.create(img`
@@ -67,6 +73,8 @@ function 敵スプライトのスポーン (タイル座標: tiles.Location) {
         ........................
         ........................
         `, SpriteKind.Enemy)
+    敵.vx = -10
+    敵.ay = 420
     tiles.placeOnTile(敵, タイル座標)
 }
 function スポーン用タイルの設置 () {
@@ -96,12 +104,6 @@ function プレイヤースプライトのジャンプ中の移動の調整 () {
         sideScroller.accelerate(プレイヤー, 1, 20)
     }
 }
-controller.A.onEvent(ControllerButtonEvent.Released, function () {
-    sideScroller.dampJump(プレイヤー, 0.5)
-})
-controller.left.onEvent(ControllerButtonEvent.Released, function () {
-    sideScroller.startBrake(プレイヤー, 100)
-})
 function プレイヤースプライトの穴に落下の判定 () {
     if (プレイヤー.tilemapLocation().row >= 7) {
         game.gameOver(false)
